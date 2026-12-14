@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Belle &amp; Bow</title>
+<meta name="claude:search" content="Belle and Bow, a Telegram Mini App shop for designer dresses in Phnom Penh. Shoppers browse dresses and ao dai, pick a size, fill a bag and check out with full payment or a 50% deposit. Ivory and sage boutique look with a serif logo and bow mark, like a luxury fashion store app.">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F8F5EE;--card:#FBF9F4;--ink:#3F4A3C;--mist:#5A6656;--sage:#A3B18A;--deep:#7F9168;--amp:#6F8259;--blush:#E8C9C1;--line:#DDE5D3;--serif:'Cormorant Garamond',Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+.serif{font-family:var(--serif)}
+.btn{display:block;width:100%;min-height:50px;border:0;border-radius:6px;background:var(--deep);color:var(--bg);font-weight:500;font-size:16px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0}
+.brand b{font-family:var(--serif);font-weight:300;font-size:28px;line-height:1;color:var(--ink)}
+.brand b i{font-weight:400;color:var(--amp)}
+.bagbtn{position:relative;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--card);display:grid;place-items:center}
+.bagbtn span{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--deep);color:var(--bg);font-size:12px;line-height:20px;text-align:center}
+</style>
+<header>
+<div class="wrap">
+<button class="brand" id="home-link" aria-label="Belle and Bow home">
+<svg width="44" height="33" viewBox="0 0 120 90" aria-hidden="true" fill="#7F9168"><path d="M60 42 C 44 18, 12 16, 10 33 C 8 50, 40 53, 60 45 C 42 47, 16 46, 15.5 34 C 15 22, 42 25, 60 42 Z"/><path d="M60 42 C 76 18, 108 16, 110 33 C 112 50, 80 53, 60 45 C 78 47, 104 46, 104.5 34 C 105 22, 78 25, 60 42 Z"/><path d="M58.5 46 C 55 58, 49 71, 40 84 C 47 75, 54 62, 61.5 47 Z"/><path d="M61.5 46 C 65 58, 71 71, 80 84 C 73 75, 66 62, 58.5 47 Z"/><ellipse cx="60" cy="44" rx="3.6" ry="4.4"/></svg>
+<b>belle <i>&amp;</i> bow</b>
+</button>
+<button class="bagbtn" id="bag-link" aria-label="Open your bag"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span id="bag-count" hidden>0</span></button>
+</div>
+</header>
+
+<style>
+.hero{padding:28px 0 8px}
+.hero h1{margin:0;font-family:var(--serif);font-weight:300;font-size:40px;line-height:1.05}
+.hero p{margin:8px 0 0;color:var(--mist);font-size:15px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:18px 0 6px;scrollbar-width:none}
+.chips button{flex:none;min-height:40px;padding:0 18px;border:1px solid var(--line);border-radius:20px;background:var(--card);font-size:14px;color:var(--mist)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px;padding:14px 0 40px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{background:none;border:0;padding:0;text-align:left;display:flex;flex-direction:column;gap:6px}
+.ph{position:relative;width:100%;aspect-ratio:3/4;background:#ECE7DC;overflow:hidden;display:grid;place-items:center}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph svg{width:42%;opacity:.35}
+.tag{position:absolute;top:8px;left:8px;padding:3px 8px;background:var(--blush);color:var(--ink);font-size:11px;border-radius:2px}
+.card h3{margin:2px 0 0;font-family:var(--serif);font-weight:400;font-size:19px;line-height:1.15}
+.price{font-size:14px}
+.price s{color:var(--mist);margin-left:6px}
+.price small{display:block;color:var(--mist);font-size:12px}
+.note{margin:0;font-size:12px;color:var(--mist)}
+</style>
+<main id="view-shop" class="wrap">
+<section class="hero">
+<h1>your luxury closet</h1>
+<p>Every designer piece in one place, delivered to your door in Phnom Penh.</p>
+</section>
+<nav class="chips" id="chips" aria-label="Categories"></nav>
+<p class="note" id="sample-note" hidden>Preview with sample products. Real photos, sizes and prices appear once the hourly sync runs.</p>
+<div class="grid" id="grid" aria-live="polite"></div>
+</main>
+
+<style>
+.sheet{padding-bottom:120px}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;margin:0 -18px;scrollbar-width:none}
+.gal>div{flex:0 0 100%;scroll-snap-align:start}
+.gal .ph{aspect-ratio:4/5}
+.dots{display:flex;justify-content:center;gap:6px;padding:10px 0}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--deep)}
+.sheet h2{margin:8px 0 4px;font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.1}
+.bigprice{font-size:20px}
+.bigprice s{font-size:15px;color:var(--mist);margin-left:8px}
+.bigprice small{display:block;font-size:14px;color:var(--mist)}
+.label{margin:22px 0 10px;font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--mist)}
+.sizes{display:flex;flex-wrap:wrap;gap:8px}
+.sizes button{min-width:56px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:var(--card);font-size:14px}
+.sizes button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.sizes button:disabled{color:#A8ADA4;text-decoration:line-through;cursor:not-allowed}
+.desc{white-space:pre-line;font-size:15px;color:var(--ink);margin:0}
+.info{margin:18px 0 0;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:6px;font-size:14px;color:var(--mist)}
+.info p{margin:0 0 6px}.info p:last-child{margin:0}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 0 calc(12px + env(safe-area-inset-bottom))}
+</style>
+<main id="view-product" class="wrap sheet" hidden>
+<div class="gal" id="gal"></div>
+<div class="dots" id="dots"></div>
+<h2 id="p-title"></h2>
+<p class="note" id="p-code"></p>
+<div class="bigprice" id="p-price"></div>
+<p class="label">Size</p>
+<div class="sizes" id="p-sizes"></div>
+<p class="note" style="margin-top:8px">Vietnamese sizing runs small. If you're between sizes, choose the larger one or message us.</p>
+<p class="label">Details</p>
+<p class="desc" id="p-desc"></p>
+<div class="info">
+<p>Ordered from the designer, delivered to your door in Phnom Penh in about 7–14 days.</p>
+<p>Pay in full for free delivery, or pay a 50% deposit now and the rest on delivery.</p>
+</div>
+<div class="bar"><div class="wrap"><button class="btn" id="add-btn" disabled>Choose a size</button></div></div>
+</main>
+
+<style>
+.line{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.line .ph{aspect-ratio:3/4}
+.line h3{margin:0;font-family:var(--serif);font-weight:400;font-size:19px;line-height:1.15}
+.line .meta{font-size:13px;color:var(--mist)}
+.qty{display:flex;align-items:center;gap:6px;margin-top:8px}
+.qty button{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:var(--card)}
+.qty .rm{width:auto;border:0;background:none;color:var(--mist);text-decoration:underline;margin-left:auto;font-size:13px;height:44px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:6px;background:var(--card);margin-bottom:10px;cursor:pointer}
+.opt input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--deep);flex:none}
+.opt b{font-weight:500;display:block}
+.opt span{font-size:13px;color:var(--mist)}
+.sum{margin:18px 0 0;font-size:15px}
+.sum div{display:flex;justify-content:space-between;padding:4px 0}
+.sum .big{font-size:18px;font-weight:500;border-top:1px solid var(--line);margin-top:6px;padding-top:10px}
+.empty{padding:60px 0;text-align:center;color:var(--mist)}
+.empty .serif{font-size:28px;color:var(--ink);margin:0 0 6px}
+</style>
+<main id="view-bag" class="wrap sheet" hidden>
+<h2 class="serif" style="font-weight:300;font-size:34px;margin:22px 0 4px">Your bag</h2>
+<div id="bag-lines"></div>
+<div id="bag-pay">
+<p class="label">How would you like to pay?</p>
+<label class="opt"><input type="radio" name="pay" value="full" checked><div><b>Pay in full</b><span>Free delivery in Phnom Penh</span></div></label>
+<label class="opt"><input type="radio" name="pay" value="dep"><div><b>Pay 50% deposit now</b><span>The rest on delivery. The deposit is non-refundable once we've ordered from the designer, and refunded in full if an item sells out.</span></div></label>
+<div class="sum" id="bag-sum"></div>
+</div>
+<div class="bar" id="bag-bar"><div class="wrap"><button class="btn" id="to-details">Continue</button></div></div>
+</main>
+
+<style>
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.field label{font-size:14px;font-weight:500}
+.field input,.field textarea{min-height:48px;padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:var(--card);font-size:16px}
+.field textarea{min-height:96px;resize:vertical}
+.field small{font-size:12px;color:var(--mist)}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mist);margin:6px 0 0}
+.check input{width:20px;height:20px;flex:none;accent-color:var(--deep);margin:1px 0 0}
+</style>
+<main id="view-details" class="wrap sheet" hidden>
+<h2 class="serif" style="font-weight:300;font-size:34px;margin:22px 0 14px">Delivery details</h2>
+<form id="details-form" novalidate>
+<div class="field"><label for="f-name">Your name</label><input id="f-name" autocomplete="name" required></div>
+<div class="field"><label for="f-addr">Delivery address in Phnom Penh</label><textarea id="f-addr" required placeholder="House, street, sangkat, khan"></textarea></div>
+<div class="field"><label for="f-note">Note for us (optional)</label><input id="f-note" placeholder="e.g. usual size, best time to call"></div>
+<p class="note">After you place the order, our bot asks for your phone number with one tap and sends the KHQR to pay.</p>
+<label class="check"><input type="checkbox" id="f-ok"><span>I understand items are ordered from the designer for me. Deposits are non-refundable once ordered, and refunded in full if an item sells out.</span></label>
+</form>
+<div class="sum" id="details-sum"></div>
+<div class="bar"><div class="wrap"><button class="btn" id="place-btn" disabled>Place order</button></div></div>
+</main>
+
+<style>
+.done{text-align:center;padding:56px 0 40px}
+.done h2{font-family:var(--serif);font-weight:300;font-size:36px;margin:14px 0 6px}
+.done p{color:var(--mist);margin:0 auto;max-width:420px}
+.steps{list-style:none;padding:0;margin:28px auto 0;max-width:420px;text-align:left}
+.steps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.steps li b{width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:13px;font-weight:500}
+</style>
+<main id="view-done" class="wrap" hidden>
+<div class="done">
+<svg width="90" height="68" viewBox="0 0 120 90" aria-hidden="true" fill="#7F9168"><path d="M60 42 C 44 18, 12 16, 10 33 C 8 50, 40 53, 60 45 C 42 47, 16 46, 15.5 34 C 15 22, 42 25, 60 42 Z"/><path d="M60 42 C 76 18, 108 16, 110 33 C 112 50, 80 53, 60 45 C 78 47, 104 46, 104.5 34 C 105 22, 78 25, 60 42 Z"/><path d="M58.5 46 C 55 58, 49 71, 40 84 C 47 75, 54 62, 61.5 47 Z"/><path d="M61.5 46 C 65 58, 71 71, 80 84 C 73 75, 66 62, 58.5 47 Z"/><ellipse cx="60" cy="44" rx="3.6" ry="4.4"/></svg>
+<h2>Order sent</h2>
+<p id="done-msg">Continue in the chat with our bot to finish.</p>
+<ol class="steps">
+<li><b>1</b><span>The bot checks your pieces are still in stock and confirms the total.</span></li>
+<li><b>2</b><span>Share your phone number with one tap.</span></li>
+<li><b>3</b><span>Pay by KHQR and send the payment screenshot.</span></li>
+<li><b>4</b><span>We order from the designer and send updates until it reaches your door.</span></li>
+</ol>
+<button class="btn ghost" id="again-btn" style="margin-top:28px">Keep browsing</button>
+</div>
+</main>
+
+<script>
+{
+const tg = window.Telegram && window.Telegram.WebApp;
+const inTelegram = !!(tg && tg.initData);
+if (tg) { tg.ready(); tg.expand(); try { tg.setHeaderColor('#F8F5EE'); tg.setBackgroundColor('#F8F5EE'); } catch (e) {} }
+
+// Sample shown only when shop_catalog.json can't be loaded (preview). Prices estimated from the designer's site.
+const SAMPLE = {khr_per_usd: 4200, sample: true, products: [
+  ['Black Bustier Shading Dress','Dresses',264.99,null],['Ao Dai "Ngọc Nguyệt"','Ao Dai',1371.99,null],
+  ['Ao Dai "Ngọc Sa"','Ao Dai',1061.99,null],['Gardenia Lace Dress','Dresses',850.99,null],
+  ['Floral Vine Dress','Dresses',733.99,1047.99],['Flora Embroidered Dress','Dresses',724.99,null],
+  ['Đan Chiêu Mini Dress','Dresses',689.99,null],['Daphne Shirt Dress','Dresses',675.99,null],
+  ['"Thanh Kỳ" Cape','Ao Dai',268.99,null]
+].map(([title,type,p,was],i) => ({id:i+1, code:'KT-' + String(i+1).padStart(4,'0'), brand:'Keira Tong', title, type, images:[], on_sale:!!was,
+  description:'Designed in Saigon by Keira Tong.\nFull details, fabric and care appear here from the designer\'s site.',
+  from_price_usd:p, from_price_khr:Math.ceil(p*4200/100)*100,
+  sizes:['XS','S','M','L','XL'].map((o,j) => ({variant_id:(i+1)*10+j, option:o, sku:'KT-' + String(i+1).padStart(4,'0') + '-' + o, available:j!==4||i%2===0,
+    price_usd:p, price_khr:Math.ceil(p*4200/100)*100, was_price_usd:was}))}))};
+
+const BOW = '<svg viewBox="0 0 120 90" fill="#7F9168" aria-hidden="true"><path d="M60 42 C 44 18, 12 16, 10 33 C 8 50, 40 53, 60 45 C 42 47, 16 46, 15.5 34 C 15 22, 42 25, 60 42 Z"/><path d="M60 42 C 76 18, 108 16, 110 33 C 112 50, 80 53, 60 45 C 78 47, 104 46, 104.5 34 C 105 22, 78 25, 60 42 Z"/><path d="M58.5 46 C 55 58, 49 71, 40 84 C 47 75, 54 62, 61.5 47 Z"/><path d="M61.5 46 C 65 58, 71 71, 80 84 C 73 75, 66 62, 58.5 47 Z"/><ellipse cx="60" cy="44" rx="3.6" ry="4.4"/></svg>';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const usd = n => '$' + Number(n).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+const khr = n => '៛' + Number(n).toLocaleString('en-US');
+const pic = (p, i=0) => p.images && p.images[i] ? `<img src="${esc(p.images[i])}" alt="${esc(p.title)}" loading="lazy">` : BOW;
+
+let data = {products: []}, filter = 'All', current = null, chosen = null;
+let bag = [];
+try { bag = JSON.parse(localStorage.getItem('bb-bag') || '[]'); } catch (e) {}
+const save = () => { try { localStorage.setItem('bb-bag', JSON.stringify(bag)); } catch (e) {} };
+const byId = id => data.products.find(p => p.id === id);
+const sizeOf = (p, vid) => p && p.sizes.find(s => s.variant_id === vid);
+const lines = () => bag.map(b => ({...b, p: byId(b.id), s: sizeOf(byId(b.id), b.vid)})).filter(l => l.p && l.s && l.s.available);
+
+// ---------- views ----------
+const views = ['shop','product','bag','details','done'];
+function show(v) {
+  views.forEach(n => $('view-' + n).hidden = n !== v);
+  window.scrollTo(0, 0);
+  if (tg && tg.BackButton) { v === 'shop' || v === 'done' ? tg.BackButton.hide() : tg.BackButton.show(); }
+  show.cur = v;
+}
+function back() {
+  const order = {product:'shop', bag:'shop', details:'bag'};
+  show(order[show.cur] || 'shop');
+  if (show.cur === 'bag') renderBag();
+}
+if (tg && tg.BackButton) tg.BackButton.onClick(back);
+const haptic = t => { try { tg && tg.HapticFeedback.impactOccurred(t || 'light'); } catch (e) {} };
+
+// ---------- shop ----------
+function renderChips() {
+  const types = ['All', ...new Set(data.products.map(p => p.type || 'Other'))];
+  if (data.products.some(p => p.on_sale)) types.push('Sale');
+  $('chips').innerHTML = types.map(t => `<button type="button" data-t="${esc(t)}" aria-pressed="${t === filter}">${esc(t)}</button>`).join('');
+}
+function renderGrid() {
+  const list = data.products.filter(p => filter === 'All' || (filter === 'Sale' ? p.on_sale : p.type === filter));
+  $('grid').innerHTML = list.map(p => {
+    const was = p.sizes.find(s => s.was_price_usd);
+    return `<button class="card" type="button" data-id="${p.id}">
+      <div class="ph">${pic(p)}${p.on_sale ? '<span class="tag">Sale</span>' : ''}</div>
+      <h3>${esc(p.title)}</h3>
+      <div class="price">${usd(p.from_price_usd)}${was ? `<s>${usd(was.was_price_usd)}</s>` : ''}<small>${khr(p.from_price_khr)}</small></div>
+    </button>`;
+  }).join('') || '<p class="empty">Nothing here right now.</p>';
+}
+
+// ---------- product ----------
+function openProduct(id) {
+  current = byId(id); chosen = null;
+  const p = current, n = Math.max(1, (p.images || []).length);
+  $('gal').innerHTML = Array.from({length: n}, (_, i) => `<div><div class="ph">${pic(p, i)}</div></div>`).join('');
+  $('dots').innerHTML = n > 1 ? Array.from({length: n}, (_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('') : '';
+  $('p-title').textContent = p.title;
+  $('p-code').textContent = p.code ? 'Code ' + p.code : '';
+  $('p-desc').textContent = p.description || '';
+  $('p-sizes').innerHTML = p.sizes.map(s => `<button type="button" data-v="${s.variant_id}" aria-pressed="false" ${s.available ? '' : 'disabled'}>${esc(s.option)}</button>`).join('');
+  setPrice(p.sizes.find(s => s.available) || p.sizes[0]);
+  delete $('add-btn').dataset.added;
+  $('add-btn').disabled = true; $('add-btn').textContent = 'Choose a size';
+  show('product');
+}
+function setPrice(s) {
+  $('p-price').innerHTML = `${usd(s.price_usd)}${s.was_price_usd ? `<s>${usd(s.was_price_usd)}</s>` : ''}<small>${khr(s.price_khr)}</small>`;
+}
+$('gal').addEventListener('scroll', () => {
+  const i = Math.round($('gal').scrollLeft / $('gal').clientWidth);
+  [...$('dots').children].forEach((d, j) => d.classList.toggle('on', i === j));
+}, {passive: true});
+
+// ---------- bag ----------
+function updateCount() {
+  const n = lines().reduce((a, l) => a + l.qty, 0);
+  $('bag-count').hidden = !n; $('bag-count').textContent = n;
+}
+const payMode = () => (document.querySelector('input[name=pay]:checked') || {}).value || 'full';
+function totals() {
+  const total = Math.round(lines().reduce((a, l) => a + l.s.price_usd * l.qty, 0) * 100) / 100;
+  const dep = Math.ceil(total / 2 * 2) / 2; // 50%, rounded up to the nearest $0.50
+  return payMode() === 'dep' ? {total, now: dep, later: Math.round((total - dep) * 100) / 100} : {total, now: total, later: 0};
+}
+function sumHtml() {
+  const t = totals(), k = data.khr_per_usd || 4200;
+  return `<div><span>Total</span><span>${usd(t.total)}</span></div>
+    ${t.later ? `<div><span>Pay on delivery</span><span>${usd(t.later)}</span></div>` : '<div><span>Delivery in Phnom Penh</span><span>Free</span></div>'}
+    <div class="big"><span>Pay now by KHQR</span><span>${usd(t.now)}</span></div>
+    <div style="color:var(--mist);font-size:13px"><span></span><span>${khr(Math.ceil(t.now * k / 100) * 100)}</span></div>`;
+}
+function renderBag() {
+  const ls = lines();
+  $('bag-lines').innerHTML = ls.length ? ls.map((l, i) => `<div class="line">
+      <div class="ph">${pic(l.p)}</div>
+      <div><h3>${esc(l.p.title)}</h3><div class="meta">Size ${esc(l.s.option)} · ${usd(l.s.price_usd)}</div>
+      <div class="qty"><button type="button" data-q="-1" data-i="${i}" aria-label="One less">−</button><span>${l.qty}</span><button type="button" data-q="1" data-i="${i}" aria-label="One more">+</button><button type="button" class="rm" data-rm="${i}">Remove</button></div></div>
+    </div>`).join('') : '<div class="empty"><p class="serif">Your bag is empty</p><p>Find something lovely in the closet.</p></div>';
+  $('bag-pay').hidden = $('bag-bar').hidden = !ls.length;
+  $('bag-sum').innerHTML = ls.length ? sumHtml() : '';
+}
+
+// ---------- details & order ----------
+function validate() {
+  $('place-btn').disabled = !($('f-name').value.trim() && $('f-addr').value.trim().length > 8 && $('f-ok').checked);
+}
+function placeOrder() {
+  const ls = lines();
+  if (!ls.length) return;
+  const order = {v: 1, i: ls.map(l => [l.id, l.vid, l.qty]), pay: payMode(),
+    n: $('f-name').value.trim().slice(0, 80), a: $('f-addr').value.trim().slice(0, 300), note: $('f-note').value.trim().slice(0, 200)};
+  try { localStorage.setItem('bb-details', JSON.stringify({n: order.n, a: order.a})); } catch (e) {}
+  bag = []; save(); updateCount();
+  if (inTelegram && tg.sendData) {
+    tg.sendData(JSON.stringify(order)); // closes the Mini App; the bot takes over in the chat
+  } else {
+    $('done-msg').textContent = 'Preview only: in Telegram this sends your order to the bot. ' + `${order.i.length} item(s), ${order.pay === 'dep' ? '50% deposit' : 'paid in full'}.`;
+    show('done');
+  }
+}
+
+// ---------- events ----------
+$('chips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; filter = b.dataset.t; renderChips(); renderGrid(); });
+$('grid').addEventListener('click', e => { const c = e.target.closest('.card'); if (c) openProduct(Number(c.dataset.id)); });
+$('p-sizes').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return;
+  chosen = Number(b.dataset.v); haptic();
+  [...$('p-sizes').children].forEach(x => x.setAttribute('aria-pressed', x === b));
+  setPrice(sizeOf(current, chosen));
+  delete $('add-btn').dataset.added;
+  $('add-btn').disabled = false; $('add-btn').textContent = 'Add to bag';
+});
+$('add-btn').addEventListener('click', () => {
+  const btn = $('add-btn');
+  if (btn.dataset.added) { renderBag(); show('bag'); return; }
+  if (!chosen) return;
+  const ex = bag.find(b => b.id === current.id && b.vid === chosen);
+  ex ? ex.qty = Math.min(5, ex.qty + 1) : bag.push({id: current.id, vid: chosen, qty: 1});
+  save(); updateCount(); haptic('medium');
+  btn.dataset.added = '1'; btn.textContent = 'Added ✓ View bag';
+});
+$('bag-lines').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const ls = lines();
+  if (b.dataset.rm) { const l = ls[b.dataset.rm]; bag = bag.filter(x => !(x.id === l.id && x.vid === l.vid)); }
+  if (b.dataset.q) { const l = ls[b.dataset.i]; const x = bag.find(y => y.id === l.id && y.vid === l.vid); x.qty = Math.min(5, Math.max(1, x.qty + Number(b.dataset.q))); }
+  save(); updateCount(); renderBag();
+});
+document.querySelectorAll('input[name=pay]').forEach(r => r.addEventListener('change', () => { $('bag-sum').innerHTML = sumHtml(); }));
+$('to-details').addEventListener('click', () => { $('details-sum').innerHTML = sumHtml(); validate(); show('details'); });
+['f-name', 'f-addr', 'f-ok'].forEach(id => $(id).addEventListener('input', validate));
+$('f-ok').addEventListener('change', validate);
+$('details-form').addEventListener('submit', e => e.preventDefault());
+$('place-btn').addEventListener('click', placeOrder);
+$('bag-link').addEventListener('click', () => { renderBag(); show('bag'); });
+$('home-link').addEventListener('click', () => show('shop'));
+$('again-btn').addEventListener('click', () => show('shop'));
+document.addEventListener('keydown', e => {
+  if (show.cur !== 'product' || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+  const g = $('gal'); g.scrollTo({left: g.scrollLeft + (e.key === 'ArrowRight' ? 1 : -1) * g.clientWidth, behavior: 'smooth'});
+});
+
+// ---------- start ----------
+try {
+  const d = JSON.parse(localStorage.getItem('bb-details') || '{}');
+  if (d.n) $('f-name').value = d.n; if (d.a) $('f-addr').value = d.a;
+} catch (e) {}
+fetch('shop_catalog.json?t=' + Date.now()).then(r => r.ok ? r.json() : Promise.reject()).catch(() => SAMPLE).then(d => {
+  data = d; $('sample-note').hidden = !d.sample;
+  renderChips(); renderGrid(); updateCount(); show('shop');
+});
+}
+</script>
+</body>
+</html>
