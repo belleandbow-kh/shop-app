@@ -51,6 +51,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 .hero p{margin:8px 0 0;color:var(--mist);font-size:15px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:18px 0 6px;scrollbar-width:none}
 .chips button{flex:none;min-height:40px;padding:0 18px;border:1px solid var(--line);border-radius:20px;background:var(--card);font-size:14px;color:var(--mist)}
+.chips button.hl{border-color:var(--ink);color:var(--ink)}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px;padding:14px 0 40px}
 @media(min-width:620px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -241,17 +242,21 @@ if (tg && tg.BackButton) tg.BackButton.onClick(back);
 const haptic = t => { try { tg && tg.HapticFeedback.impactOccurred(t || 'light'); } catch (e) {} };
 
 // ---------- shop ----------
+// Highlight tabs come first, then All, then the categories.
+const HIGHLIGHTS = {'Sale': p => p.on_sale, 'New arrivals': p => p.new, 'Popular': p => p.popular};
 function renderChips() {
-  const types = ['All', ...new Set(data.products.map(p => p.type || 'Other'))];
-  if (data.products.some(p => p.on_sale)) types.push('Sale');
-  $('chips').innerHTML = types.map(t => `<button type="button" data-t="${esc(t)}" aria-pressed="${t === filter}">${esc(t)}</button>`).join('');
+  const hl = Object.keys(HIGHLIGHTS).filter(t => data.products.some(HIGHLIGHTS[t]));
+  const types = [...hl, 'All', ...new Set(data.products.map(p => p.type || 'Other'))];
+  $('chips').innerHTML = types.map(t => `<button type="button" data-t="${esc(t)}" aria-pressed="${t === filter}"${HIGHLIGHTS[t] ? ' class="hl"' : ''}>${esc(t)}</button>`).join('');
 }
 function renderGrid() {
-  const list = data.products.filter(p => filter === 'All' || (filter === 'Sale' ? p.on_sale : p.type === filter));
+  let list = data.products.filter(p => filter === 'All' || (HIGHLIGHTS[filter] ? HIGHLIGHTS[filter](p) : p.type === filter));
+  if (filter === 'Popular') list = [...list].sort((a, b) => (a.popular_rank ?? 999) - (b.popular_rank ?? 999));
   $('grid').innerHTML = list.map(p => {
     const was = p.sizes.find(s => s.was_price_usd);
+    const tag = p.on_sale ? 'Sale' : p.new ? 'New' : p.popular ? 'Popular' : '';
     return `<button class="card" type="button" data-id="${p.id}">
-      <div class="ph">${pic(p)}${p.on_sale ? '<span class="tag">Sale</span>' : ''}</div>
+      <div class="ph">${pic(p)}${tag ? `<span class="tag">${tag}</span>` : ''}</div>
       <h3>${esc(p.title)}</h3>
       <div class="price">${usd(p.from_price_usd)}${was ? `<s>${usd(was.was_price_usd)}</s>` : ''}<small>${khr(p.from_price_khr)}</small></div>
     </button>`;
