@@ -144,6 +144,9 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 .opt b{font-weight:500;display:block}
 .opt span{font-size:13px;color:var(--mist);white-space:pre-line}
 .sum{margin:18px 0 0;font-size:15px}
+.card.sold .ph img{filter:grayscale(.6);opacity:.55}.card.sold .tag{background:#5a5a55;color:#fff}
+.so-txt{font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:.85em;color:#6b6b66}
+.sold-note{background:#f1ece2;border-radius:12px;padding:12px 14px;margin:12px 0 4px;font-size:14px;line-height:1.45}
 .journey{list-style:none;padding:0;margin:10px 0 4px;display:flex;gap:4px}
 .journey li{flex:1;font-size:11px;line-height:1.25;color:#9a9a9a;padding-top:10px;position:relative}
 .journey li:before{content:"";position:absolute;top:0;left:0;right:0;height:4px;border-radius:2px;background:#e6e1d6}
@@ -247,6 +250,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 <div class="bigprice" id="p-price"></div>
 <p class="label" id="p-color-label" hidden>Colour</p>
 <p id="p-color" style="margin:0;font-size:15px" hidden></p>
+<div class="sold-note" id="p-sold" hidden><b>This piece has sold out.</b> See similar pieces below, or message us in the chat and we'll tell you if it comes back.</div>
 <p class="label">Size</p>
 <div class="sizes" id="p-sizes"></div>
 <p class="note" style="margin-top:8px">Vietnamese sizing runs small. If you're between sizes, choose the larger one or message us.</p>
@@ -393,9 +397,9 @@ const SAMPLE = {khr_per_usd: 4200, sample: true, products: [
   ['Caramel Halter Lace Dress','Dress',328.99,null,['Brown'],'2026-12-01'],['Floral Vine Dress','Dress',733.99,1047.99,['Green','Multi'],'2026-11-20'],
   ['Wine Crystals Halter Dress','Dress',362.99,null,['Red'],'2026-11-15'],['Rose Tulle Skirt','Skirt',189.99,239.99,['Pink'],'2026-11-02'],
   ['Ivory Cape Top','Top',149.99,null,['Ivory'],'2026-10-20'],['Sage Linen Set','Set',259.99,null,['Green'],'2026-10-11'],['Navy Wide Pants','Pants',139.99,null,['Blue'],'2026-10-01']
-].map(([title,type,p,was,colors,pub],i) => ({id:i+1, code:'KT-' + String(i+1).padStart(4,'0'), brand:'Keira Tong', title, type, colors, published_at:pub,
+].map(([title,type,p,was,colors,pub],i) => ({id:i+1, code:'KT-' + String(i+1).padStart(4,'0'), brand:'KT', title, type, colors, published_at:pub,
   images:[], on_sale:!!was, new:i<3, popular:i%3===1, popular_rank:i,
-  description:'Designed in Saigon by Keira Tong.\nFull details, fabric and care appear here from the designer\'s site.',
+  description:'Designed in Saigon.\nFull details, fabric and care appear here from the designer\'s site.',
   from_price_usd:p, from_price_khr:Math.ceil(p*4200/100)*100,
   sizes:['XS','S','M','L','XL'].map((o,j) => ({variant_id:(i+1)*10+j, option:o, size:o, sku:'KT-' + String(i+1).padStart(4,'0') + '-' + o, available:j!==4||i%2===0,
     price_usd:p, price_khr:Math.ceil(p*4200/100)*100, was_price_usd:was}))}))};
@@ -407,7 +411,8 @@ const SWATCH = {Black:'#1E1E1E', White:'#FFFFFF', Ivory:'#F3ECDC', Beige:'#D9C4A
   Multi:'conic-gradient(#E8B4B8,#E9CF6B,#7F9168,#34507A,#8B6BA8,#E8B4B8)'};
 const SIZE_ORDER = ['XXS','XS','S','M','L','XL','XXL','2XL','3XL','FREE SIZE','ONE SIZE'];
 const SORTS = {featured:'Featured', newest:'Newest', price_asc:'Price: low to high', price_desc:'Price: high to low', popular:'Most popular'};
-const HIGHLIGHTS = {'Sale': p => p.on_sale, 'New arrivals': p => p.new, 'Popular': p => p.popular};
+const soldOut = p => !!p.sold_out || !p.sizes.some(s => s.available);
+const HIGHLIGHTS = {'Sale': p => p.on_sale && !soldOut(p), 'New arrivals': p => p.new && !soldOut(p), 'Popular': p => p.popular && !soldOut(p)};
 const STATUS = {awaiting_payment:['Waiting for payment','wait'], payment_review:['Checking your payment','wait'], confirmed:['Payment confirmed','go'],
   ordered:['Ordered from the designer','go'], shipped:['On the way','go'], arrived:['Arrived in Phnom Penh','go'], delivered:['Delivered','go'],
   balance_review:['Checking your balance','wait'], completed:['Completed','done'], cancelled:['Cancelled','done'], refunded:['Refunded','done']};
@@ -540,7 +545,7 @@ function sorted(list) {
     price_desc: (a, b) => fromPrice(b) - fromPrice(a),
     popular: (a, b) => (a.popular_rank ?? 999) - (b.popular_rank ?? 999) || idx.get(a.id) - idx.get(b.id),
   }[key];
-  return [...list].sort(by);
+  return [...list].sort((a, b) => soldOut(a) - soldOut(b) || by(a, b));   // sold-out pieces always last
 }
 const activeCount = f => f.sizes.size + f.colors.size + f.cats.size + (f.min !== '' || f.max !== '' ? 1 : 0) + (f.sale ? 1 : 0);
 
@@ -552,13 +557,14 @@ function renderChips() {
 }
 function card(p) {
   const was = p.sizes.find(s => s.was_price_usd && s.available) || p.sizes.find(s => s.was_price_usd);
-  const tag = p.on_sale ? 'Sale' : p.new ? 'New' : p.popular ? 'Popular' : '';
+  const so = soldOut(p);
+  const tag = so ? 'Sold out' : p.on_sale ? 'Sale' : p.new ? 'New' : p.popular ? 'Popular' : '';
   const price = fromPrice(p);
-  return `<div class="card">
+  return `<div class="card${so ? ' sold' : ''}">
     <button class="open" type="button" data-id="${p.id}">
       <div class="ph">${pic(p)}${tag ? `<span class="tag">${tag}</span>` : ''}</div>
       <h3>${esc(p.title)}</h3>
-      <div class="price">${usd(price)}${was ? `<s>${usd(was.was_price_usd)}</s>` : ''}<small>${khr(toKhr(price))}</small></div>
+      <div class="price">${so ? '<span class="so-txt">Sold out</span>' : `${usd(price)}${was ? `<s>${usd(was.was_price_usd)}</s>` : ''}<small>${khr(toKhr(price))}</small>`}</div>
       ${(p.colors || []).length ? `<div class="dots-c" aria-label="Colours: ${esc(p.colors.join(', '))}">${p.colors.map(sw).join('')}</div>` : ''}
     </button>
     <button class="heart" type="button" data-w="${p.id}" aria-pressed="${wish.has(p.id)}" aria-label="${wish.has(p.id) ? 'Remove from' : 'Save to'} favourites">${HEART}</button>
@@ -637,8 +643,11 @@ function openProduct(id) {
   [...$('p-sizes').children].forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.v) === chosen));
   if (chosen) setPrice(sizeOf(p, chosen));
   delete $('add-btn').dataset.added;
-  $('add-btn').disabled = !chosen; $('add-btn').textContent = chosen ? 'Add to bag' : 'Choose a size';
-  const rel = data.products.filter(x => x.id !== p.id && (x.type === p.type || (x.colors || []).some(c => cols.includes(c)))).slice(0, 8);
+  const so = soldOut(p);
+  $('add-btn').disabled = !chosen || so; $('add-btn').textContent = so ? 'Sold out' : chosen ? 'Add to bag' : 'Choose a size';
+  $('p-sold').hidden = !so;
+  if (so) $('p-price').innerHTML = '<span class="so-txt">Sold out</span>';
+  const rel = data.products.filter(x => x.id !== p.id && !soldOut(x) && (x.type === p.type || (x.colors || []).some(c => cols.includes(c)))).slice(0, 8);
   $('related-wrap').hidden = !rel.length;
   $('related').innerHTML = rel.map(card).join('');
   show('product');
@@ -900,7 +909,7 @@ function renderMe() {
           <p>${esc(items)}</p>
           ${timeline(o)}
           <p>${usd(o.total_usd)} · ${new Date(o.created_at).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'})}${o.pay_mode === 'dep' && Number(o.balance_usd) > 0 ? ` · ${usd(o.balance_usd)} due on delivery` : ''}</p>
-          ${o.tracking_no ? `<div class="acts">${o.tracking_url ? `<button class="link" type="button" data-track="${esc(o.tracking_url)}">Track parcel</button>` : `<span class="note">Tracking ${esc(o.carrier || '')} ${esc(o.tracking_no)}</span>`}</div>` : ''}
+          <div class="acts">${o.invoice_url ? `<button class="link" type="button" data-track="${esc(o.invoice_url)}">View invoice</button>` : ''}${o.tracking_no ? (o.tracking_url ? `<button class="link" type="button" data-track="${esc(o.tracking_url)}">Track parcel</button>` : `<span class="note">Tracking ${esc(o.carrier || '')} ${esc(o.tracking_no)}</span>`) : ''}</div>
         </div>`;
       }).join('') : '<div class="empty"><p class="serif">No orders yet</p><p>Your orders and their delivery status will show here.</p></div>';
   }
