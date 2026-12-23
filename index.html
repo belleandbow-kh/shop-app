@@ -564,7 +564,7 @@ function card(p) {
     <button class="open" type="button" data-id="${p.id}">
       <div class="ph">${pic(p)}${tag ? `<span class="tag">${tag}</span>` : ''}</div>
       <h3>${esc(p.title)}</h3>
-      <div class="price">${so ? '<span class="so-txt">Sold out</span>' : `${usd(price)}${was ? `<s>${usd(was.was_price_usd)}</s>` : ''}<small>${khr(toKhr(price))}</small>`}</div>
+      <div class="price">${so ? '<span class="so-txt">Sold out</span>' : `${usd(price)}${was ? `<s>${usd(was.was_price_usd)}</s>` : ''}`}</div>
       ${(p.colors || []).length ? `<div class="dots-c" aria-label="Colours: ${esc(p.colors.join(', '))}">${p.colors.map(sw).join('')}</div>` : ''}
     </button>
     <button class="heart" type="button" data-w="${p.id}" aria-pressed="${wish.has(p.id)}" aria-label="${wish.has(p.id) ? 'Remove from' : 'Save to'} favourites">${HEART}</button>
@@ -669,7 +669,7 @@ function shareProduct(p) {
   else copyLink(url);
 }
 function setPrice(s) {
-  $('p-price').innerHTML = `${usd(s.price_usd)}${s.was_price_usd ? `<s>${usd(s.was_price_usd)}</s>` : ''}<small>${khr(s.price_khr)}</small>`;
+  $('p-price').innerHTML = `${usd(s.price_usd)}${s.was_price_usd ? `<s>${usd(s.was_price_usd)}</s>` : ''}`;
 }
 function setHeart(b, id) { b.setAttribute('aria-pressed', wish.has(id)); b.setAttribute('aria-label', (wish.has(id) ? 'Remove from' : 'Save to') + ' favourites'); b.innerHTML = HEART; }
 function toggleWish(id) {
@@ -704,8 +704,7 @@ function sumHtml(withAddr) {
   return `<div><span>Items</span><span>${usd(t.items)}</span></div>${feeRow}
     <div><span>Total</span><span>${usd(t.total)}</span></div>
     ${t.later ? `<div><span>Pay on delivery</span><span>${usd(t.later)}</span></div>` : ''}
-    <div class="big"><span>Pay now by KHQR</span><span>${usd(t.now)}</span></div>
-    <div style="color:var(--mist);font-size:13px"><span></span><span>${khr(toKhr(t.now))}</span></div>`;
+    <div class="big"><span>Pay now by KHQR</span><span>${usd(t.now)}</span></div>`;
 }
 function renderBag() {
   const ls = lines();
