@@ -55,7 +55,9 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 .chips button{flex:none;min-height:40px;padding:0 18px;border:1px solid var(--line);border-radius:20px;background:var(--card);font-size:14px;color:var(--mist)}
 .chips button.hl{border-color:var(--ink);color:var(--ink)}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.tools{position:sticky;top:64px;z-index:4;background:var(--bg);display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+/* tabs + filter/sort stay pinned under the header while scrolling */
+.stick{position:sticky;top:64px;z-index:4;background:var(--bg);margin:0 -18px;padding:0 18px}
+.tools{background:var(--bg);display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
 .tools button{display:flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:var(--card);font-size:14px;white-space:nowrap}
 .tools button b{font-weight:500}
 .tools .count{margin-left:auto;font-size:13px;color:var(--mist);white-space:nowrap}
@@ -229,11 +231,13 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 <input id="q" type="search" placeholder="Search dresses, colours, codes" aria-label="Search the shop" autocomplete="off">
 <button type="button" id="q-clear" aria-label="Clear search" hidden>×</button>
 </div>
+<div class="stick">
 <nav class="chips" id="chips" aria-label="Collections"></nav>
 <div class="tools">
 <button type="button" id="filter-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><b>Filter</b><span id="filter-n"></span></button>
 <button type="button" id="sort-btn"><b>Sort</b><span id="sort-name"></span></button>
 <span class="count" id="count"></span>
+</div>
 </div>
 <div class="pills" id="pills" hidden></div>
 <p class="note" id="sample-note" hidden style="margin-top:10px">Preview with sample products. Real photos, sizes and prices appear once the sync runs.</p>
