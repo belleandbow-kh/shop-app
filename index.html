@@ -540,7 +540,8 @@ const sizeRank = x => { const i = SIZE_ORDER.indexOf(x); return i >= 0 ? i : (/^
 const fromPrice = p => { const a = p.sizes.filter(s => s.available).map(s => s.price_usd); return a.length ? Math.min(...a) : p.from_price_usd; };
 const allSizes = () => [...new Set(data.products.flatMap(p => p.sizes.filter(s => s.available).map(sizeLabel)).filter(Boolean))].sort((a, b) => sizeRank(a) - sizeRank(b) || a.localeCompare(b));
 const allColors = () => Object.keys(SWATCH).filter(c => data.products.some(p => (p.colors || []).includes(c)));
-const START_TAB = 'Dress';   // the shop opens on this tab (Sophie, 24 Dec)
+const OPEN_ON = ['Sale', 'Dress'];   // the shop opens on the first of these that has pieces
+const START_TAB = '';   // put a category here (e.g. 'Dress') to open the shop on that tab; empty = opens on All
 const allCats = () => [...new Set(data.products.map(p => p.type || 'Other'))].sort((a, b) => (b === START_TAB) - (a === START_TAB));
 
 function matches(p, f) {
@@ -991,7 +992,7 @@ $('chips').addEventListener('click', e => { const b = e.target.closest('button')
 let qTimer, logTimer;
 $('q').addEventListener('input', () => { clearTimeout(qTimer);
   // search the whole shop, not just one category
-  if ($('q').value && tab !== 'All' && !HIGHLIGHTS[tab]) { tab = 'All'; renderChips(); }
+  if ($('q').value && tab !== 'All') { tab = 'All'; renderChips(); }
   $('q-clear').hidden = !$('q').value; qTimer = setTimeout(() => { q = $('q').value.trim(); renderGrid(); }, 200);
   clearTimeout(logTimer); logTimer = setTimeout(() => { const v = $('q').value.trim().toLowerCase(); if (v.length > 1) track('search', {q: v.slice(0, 60), results: $('grid').querySelectorAll('.card').length}); }, 1500); });
 $('q').addEventListener('keydown', e => { if (e.key === 'Enter') $('q').blur(); });
@@ -1113,7 +1114,8 @@ document.addEventListener('keydown', e => {
 saveWish();
 fetch('shop_catalog.json?t=' + Date.now()).then(r => r.ok ? r.json() : Promise.reject()).catch(() => SAMPLE).then(d => {
   data = d; $('sample-note').hidden = !d.sample;
-  if (allCats().includes(START_TAB)) tab = START_TAB;
+  // open on Sale; when nothing is on sale, open on Dress (Sophie, 24 Dec); otherwise All
+  tab = OPEN_ON.find(t => HIGHLIGHTS[t] ? data.products.some(p => HIGHLIGHTS[t](p)) : allCats().includes(t)) || 'All';
   renderChips(); renderGrid(); updateCount(); show('shop');
   if (deepCode) {
     const p = data.products.find(x => String(x.code).toUpperCase() === deepCode);
