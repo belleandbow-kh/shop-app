@@ -391,6 +391,27 @@ const params = new URLSearchParams(location.search);
 // Product link: ?p=KT-0030 from the bot, or a Mini App link with startapp=KT-0030
 const deepCode = (params.get('p') || (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || '').toUpperCase();
 
+// ---------- analytics: visits, pages, products, bag, checkout (sent to your bot, kept in Supabase) ----------
+const track = (() => {
+  if (!API) return () => {};
+  const rid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+  let visitor = null, isNew = false;
+  try { visitor = localStorage.getItem('bb-vid'); if (!visitor) { visitor = rid(); isNew = true; localStorage.setItem('bb-vid', visitor); } } catch (e) { visitor = rid(); }
+  const session = rid(), queue = [];
+  const flush = () => {
+    if (!queue.length) return;
+    const body = JSON.stringify({init: initData, visitor, session, platform: (tg && tg.platform) || 'web', events: queue.splice(0, 50)});
+    // text/plain avoids an extra CORS round trip; keepalive lets it finish while the shop closes
+    try { fetch(API + '/t', {method: 'POST', body, keepalive: true, headers: {'Content-Type': 'text/plain'}}).catch(() => {}); } catch (e) {}
+  };
+  setInterval(flush, 5000);
+  document.addEventListener('visibilitychange', () => document.visibilityState === 'hidden' && flush());
+  const fn = (event, props = {}) => { queue.push({e: event, t: Date.now(), ...props}); if (queue.length >= 20 || props.now) flush(); };
+  fn.flush = flush;
+  fn('open', {src: deepCode ? 'product link' : (params.get('src') || 'direct'), code: deepCode || undefined, new_visitor: isNew});
+  return fn;
+})();
+
 // ---------- sample (only when shop_catalog.json can't be loaded) ----------
 const SAMPLE = {khr_per_usd: 4200, sample: true, products: [
   ['Black Halter Lace Dress','Dress',328.99,null,['Black'],'2026-12-10'],['Cream Crystals Halter Dress','Dress',362.99,null,['Ivory'],'2026-12-08'],
@@ -495,6 +516,7 @@ function show(v, keepScroll) {
   views.forEach(n => $('view-' + n).hidden = n !== v);
   window.scrollTo(0, v === 'shop' && keepScroll ? (show.shopY || 0) : 0);
   if (tg && tg.BackButton) { v === 'shop' ? tg.BackButton.hide() : tg.BackButton.show(); }
+  if (show.cur !== v && v !== 'product') track('page', {page: v});
   show.cur = v;
 }
 function back() {
@@ -518,7 +540,8 @@ const sizeRank = x => { const i = SIZE_ORDER.indexOf(x); return i >= 0 ? i : (/^
 const fromPrice = p => { const a = p.sizes.filter(s => s.available).map(s => s.price_usd); return a.length ? Math.min(...a) : p.from_price_usd; };
 const allSizes = () => [...new Set(data.products.flatMap(p => p.sizes.filter(s => s.available).map(sizeLabel)).filter(Boolean))].sort((a, b) => sizeRank(a) - sizeRank(b) || a.localeCompare(b));
 const allColors = () => Object.keys(SWATCH).filter(c => data.products.some(p => (p.colors || []).includes(c)));
-const allCats = () => [...new Set(data.products.map(p => p.type || 'Other'))];
+const START_TAB = 'Dress';   // the shop opens on this tab (Sophie, 24 Dec)
+const allCats = () => [...new Set(data.products.map(p => p.type || 'Other'))].sort((a, b) => (b === START_TAB) - (a === START_TAB));
 
 function matches(p, f) {
   if (tab !== 'All' && !(HIGHLIGHTS[tab] ? HIGHLIGHTS[tab](p) : (p.type || 'Other') === tab)) return false;
@@ -552,7 +575,8 @@ const activeCount = f => f.sizes.size + f.colors.size + f.cats.size + (f.min !==
 // ---------- shop ----------
 function renderChips() {
   const hl = Object.keys(HIGHLIGHTS).filter(t => data.products.some(HIGHLIGHTS[t]));
-  const tabs = [...hl, 'All', ...allCats()];
+  const cats = allCats(), first = cats.includes(START_TAB) ? [START_TAB] : [];
+  const tabs = [...first, ...hl, 'All', ...cats.filter(c => c !== START_TAB)];
   $('chips').innerHTML = tabs.map(t => `<button type="button" data-t="${esc(t)}" aria-pressed="${t === tab}"${HIGHLIGHTS[t] ? ' class="hl"' : ''}>${esc(t)}</button>`).join('');
 }
 function card(p) {
@@ -627,6 +651,7 @@ function openProduct(id) {
   $('dots').innerHTML = n > 1 ? Array.from({length: n}, (_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('') : '';
   $('p-title').textContent = p.title;
   $('p-code').textContent = p.code ? 'Code ' + p.code : '';
+  track('product', {code: p.code, price: fromPrice(p), sold_out: soldOut(p)});
   $('p-desc').textContent = p.description || '';
   const cols = p.colors || [];
   $('p-color-label').hidden = $('p-color').hidden = !cols.length;
@@ -663,6 +688,7 @@ async function copyLink(url) {
   }
 }
 function shareProduct(p) {
+  track('share', {code: p.code});
   const url = linkFor(p), text = `${p.title} · ${usd(fromPrice(p))} at Belle & Bow`;
   if (inTelegram && tg.openTelegramLink) tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`);
   else if (navigator.share) navigator.share({title: p.title, text, url}).catch(() => {});
@@ -674,6 +700,7 @@ function setPrice(s) {
 function setHeart(b, id) { b.setAttribute('aria-pressed', wish.has(id)); b.setAttribute('aria-label', (wish.has(id) ? 'Remove from' : 'Save to') + ' favourites'); b.innerHTML = HEART; }
 function toggleWish(id) {
   wish.has(id) ? wish.delete(id) : wish.add(id); saveWish(); haptic();
+  if (wish.has(id)) track('favourite', {code: (byId(id) || {}).code});
   document.querySelectorAll(`[data-w="${id}"]`).forEach(b => setHeart(b, id));
   if (current && current.id === id) setHeart($('p-heart'), id);
   toast(wish.has(id) ? 'Saved to your favourites' : 'Removed from favourites');
@@ -833,6 +860,7 @@ function validate() {
 async function placeOrder() {
   const ls = lines();
   if (!ls.length) return;
+  track('checkout_submit', {items: ls.length, value: ls.reduce((t, l) => t + l.s.price_usd * l.qty, 0), now: true});
   const a = chosenAddress();
   const order = {v: 2, i: ls.map(l => [l.id, l.vid, l.qty]), pay: payMode(),
     n: $('f-name').value.trim().slice(0, 80), p: $('f-phone').value.trim().slice(0, 20), pv: a.province || '',
@@ -960,8 +988,12 @@ async function persist(msg) {
 
 // ---------- events ----------
 $('chips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; tab = b.dataset.t; renderChips(); renderGrid(); });
-let qTimer;
-$('q').addEventListener('input', () => { clearTimeout(qTimer); $('q-clear').hidden = !$('q').value; qTimer = setTimeout(() => { q = $('q').value.trim(); renderGrid(); }, 200); });
+let qTimer, logTimer;
+$('q').addEventListener('input', () => { clearTimeout(qTimer);
+  // search the whole shop, not just one category
+  if ($('q').value && tab !== 'All' && !HIGHLIGHTS[tab]) { tab = 'All'; renderChips(); }
+  $('q-clear').hidden = !$('q').value; qTimer = setTimeout(() => { q = $('q').value.trim(); renderGrid(); }, 200);
+  clearTimeout(logTimer); logTimer = setTimeout(() => { const v = $('q').value.trim().toLowerCase(); if (v.length > 1) track('search', {q: v.slice(0, 60), results: $('grid').querySelectorAll('.card').length}); }, 1500); });
 $('q').addEventListener('keydown', e => { if (e.key === 'Enter') $('q').blur(); });
 $('q-clear').addEventListener('click', () => { $('q').value = ''; q = ''; $('q-clear').hidden = true; renderGrid(); });
 document.addEventListener('click', e => {
@@ -1024,6 +1056,7 @@ $('add-btn').addEventListener('click', () => {
   const ex = bag.find(b => b.id === current.id && b.vid === chosen);
   ex ? ex.qty = Math.min(5, ex.qty + 1) : bag.push({id: current.id, vid: chosen, qty: 1});
   saveBag(); updateCount(); haptic('medium');
+  track('add_to_bag', {code: current.code, size: (sizeOf(current, chosen) || {}).size, price: (sizeOf(current, chosen) || {}).price_usd});
   btn.dataset.added = '1'; btn.textContent = 'Added ✓ View bag';
 });
 $('bag-lines').addEventListener('click', e => {
@@ -1080,6 +1113,7 @@ document.addEventListener('keydown', e => {
 saveWish();
 fetch('shop_catalog.json?t=' + Date.now()).then(r => r.ok ? r.json() : Promise.reject()).catch(() => SAMPLE).then(d => {
   data = d; $('sample-note').hidden = !d.sample;
+  if (allCats().includes(START_TAB)) tab = START_TAB;
   renderChips(); renderGrid(); updateCount(); show('shop');
   if (deepCode) {
     const p = data.products.find(x => String(x.code).toUpperCase() === deepCode);
