@@ -257,7 +257,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 <p class="label">Details</p>
 <p class="desc" id="p-desc"></p>
 <div class="info">
-<p>Ordered from the designer for you, then delivered to your door. Free delivery in Phnom Penh by Grab Express within 24 hours after it arrives in Phnom Penh. Other provinces $2, 1 day later.</p>
+<p>Ordered from the designer for you, then delivered to your door. Arrives in about <b>7–14 days</b> in Phnom Penh (free, by Grab Express) and <b>8–15 days</b> in other provinces ($2).</p>
 <p>Pay in full, or pay a 50% deposit now and the rest on delivery.</p>
 </div>
 <div id="related-wrap" hidden>
@@ -796,6 +796,7 @@ function renderCheckout() {
 function termsHtml(province) {
   const pp = province === PHNOM_PENH, far = province && !pp;
   return `<p class="label" style="margin-top:0">Delivery terms</p>
+    <p>🗓 <b>Arrives in about ${pp ? '7–14' : far ? '8–15' : '7–15'} days.</b> We order from Vietnam for you (3–7 days), then it travels to Phnom Penh (2–3 days).</p>
     <p${pp ? ' class="on"' : ''}>🛵 <b>Phnom Penh: free.</b> Grab Express delivers within 24 hours after your order arrives in Phnom Penh.</p>
     <p${far ? ' class="on"' : ''}>📦 <b>Other provinces: ${usd(PROVINCE_FEE)}.</b> Delivered 1 day after your order arrives in Phnom Penh.</p>
     <p>📞 The driver calls the phone number above and comes to the address you choose, so please check both are correct and complete.</p>`;
