@@ -540,7 +540,7 @@ const sizeRank = x => { const i = SIZE_ORDER.indexOf(x); return i >= 0 ? i : (/^
 const fromPrice = p => { const a = p.sizes.filter(s => s.available).map(s => s.price_usd); return a.length ? Math.min(...a) : p.from_price_usd; };
 const allSizes = () => [...new Set(data.products.flatMap(p => p.sizes.filter(s => s.available).map(sizeLabel)).filter(Boolean))].sort((a, b) => sizeRank(a) - sizeRank(b) || a.localeCompare(b));
 const allColors = () => Object.keys(SWATCH).filter(c => data.products.some(p => (p.colors || []).includes(c)));
-const OPEN_ON = ['Sale', 'Dress'];   // the shop opens on the first of these that has pieces
+const OPEN_ON = ['Sale', 'New arrivals'];   // the shop opens on the first of these that has pieces
 const START_TAB = '';   // put a category here (e.g. 'Dress') to open the shop on that tab; empty = opens on All
 const allCats = () => [...new Set(data.products.map(p => p.type || 'Other'))].sort((a, b) => (b === START_TAB) - (a === START_TAB));
 
@@ -1114,7 +1114,7 @@ document.addEventListener('keydown', e => {
 saveWish();
 fetch('shop_catalog.json?t=' + Date.now()).then(r => r.ok ? r.json() : Promise.reject()).catch(() => SAMPLE).then(d => {
   data = d; $('sample-note').hidden = !d.sample;
-  // open on Sale; when nothing is on sale, open on Dress (Sophie, 24 Dec); otherwise All
+  // open on Sale; if nothing is on sale, New arrivals; otherwise All (Sophie, 24 Dec)
   tab = OPEN_ON.find(t => HIGHLIGHTS[t] ? data.products.some(p => HIGHLIGHTS[t](p)) : allCats().includes(t)) || 'All';
   renderChips(); renderGrid(); updateCount(); show('shop');
   if (deepCode) {
