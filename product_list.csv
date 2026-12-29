@@ -1,4 +1,5 @@
 code,status,title,category,sizes_in_stock,sizes_sold_out,price_usd,was_price_usd,price_khr,new,on_sale,in_shop,status_since,first_seen,share_link
+KT-0112,Sold out,White Cropped Blazer,Blazer & Jacket,,"XS, S, M, L",110.95,,466000,,,yes,2026-12-30,2026-12-22,https://belleandbow-kh.github.io/shop-app/p/KT-0112
 DL-0001,Sold out,Megan Set,Sets,,"Cream / S, Cream / M, Cream / L",77.95,,327400,,,yes,2026-12-28,2026-12-28,https://belleandbow-kh.github.io/shop-app/p/DL-0001
 DL-0002,Sold out,Jina Set,Sets,,"Cream / S, Cream / M, Cream / L",81.95,,344200,,,yes,2026-12-28,2026-12-28,https://belleandbow-kh.github.io/shop-app/p/DL-0002
 DL-0003,Sold out,Elora Set,Sets,,"Light green / S, Light green / M, Light green / L",72.95,,306400,,,yes,2026-12-28,2026-12-28,https://belleandbow-kh.github.io/shop-app/p/DL-0003
@@ -270,7 +271,7 @@ DL-0052,In stock,Calla Dress,Dresses,"Blue / S, Blue / M",Blue / L,92.95,,390400
 DL-0054,In stock,Alyssa Dress,Dresses,"White / S, White / M","Black / XS, Black / S, Black / M, Black / L, White / XS, White / L",147.95,,621400,,,yes,2026-12-28,2026-12-28,https://belleandbow-kh.github.io/shop-app/p/DL-0054
 DL-0055,In stock,Emma Dress,Dresses,White cream / M,"White cream / S, White cream / L",85.95,,361000,,,yes,2026-12-28,2026-12-28,https://belleandbow-kh.github.io/shop-app/p/DL-0055
 DL-0056,In stock,Lucie Dress,Dresses,White cream / M,"White cream / S, White cream / L",81.95,,344200,,,yes,2026-12-28,2026-12-28,https://belleandbow-kh.github.io/shop-app/p/DL-0056
-DL-0058,In stock,Cindy Dress,Dresses,"Lavender / S, Lavender / L, Gold / S, Gold / M, Gold / L",Lavender / M,147.95,,621400,,,yes,2026-12-28,2026-12-28,https://belleandbow-kh.github.io/shop-app/p/DL-0058
+DL-0058,In stock,Cindy Dress,Dresses,"Lavender / S, Lavender / L, Gold / S, Gold / L","Lavender / M, Gold / M",147.95,,621400,,,yes,2026-12-28,2026-12-28,https://belleandbow-kh.github.io/shop-app/p/DL-0058
 DL-0063,In stock,Palmer Set,Sets,Blue / M,"Blue / S, Blue / L",74.95,,314800,,,yes,2026-12-28,2026-12-28,https://belleandbow-kh.github.io/shop-app/p/DL-0063
 DL-0066,In stock,Kayla Dress,Dresses,Green / M,"Green / S, Green / L",80.95,,340000,,,yes,2026-12-28,2026-12-28,https://belleandbow-kh.github.io/shop-app/p/DL-0066
 DL-0068,In stock,Sera Dress,Dresses,Cream / L,"Brown / S, Brown / M, Brown / L, Cream / S, Cream / M",80.95,,340000,,,yes,2026-12-28,2026-12-28,https://belleandbow-kh.github.io/shop-app/p/DL-0068
@@ -299,7 +300,7 @@ DN-0021,In stock,Martha pleated long pants,Pants,"White / S, White / L","White /
 DN-0022,In stock,Lexie sleeveless dress with twisted detail,Dresses,"Beige / XS, Beige / S, Beige / M, Beige / L, Beige / XL",,94.95,119.95,398800,,yes,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0022
 DN-0023,In stock,Lexie sleeveless dress with twisted detail,Dresses,"White / XS, White / S, White / M, White / L, White / XL",,94.95,119.95,398800,,yes,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0023
 DN-0024,In stock,Alessa midi draping with 3D lace dress,Dresses,"Black / M, Black / L","Black / XS, Black / S, Black / XL",92.95,127.95,390400,,yes,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0024
-DN-0027,In stock,Bliss off-shoulder dress with twisted detail,Dresses,"Brown / XS, Brown / XL","Brown / S, Brown / M, Brown / L",90.95,111.95,382000,,yes,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0027
+DN-0027,In stock,Bliss off-shoulder dress with twisted detail,Dresses,Brown / XS,"Brown / S, Brown / M, Brown / L, Brown / XL",90.95,111.95,382000,,yes,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0027
 DN-0035,In stock,Sofia Cut out waist dress,Dresses,"Orange / XS, Orange / S, Orange / L, Orange / XL",Orange / M,90.95,111.95,382000,,yes,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0035
 DN-0038,In stock,Rose Crochet shift dress,Dresses,"Beige / XS, Beige / M, Beige / L","Beige / S, Beige / XL",51.95,112.95,218200,,yes,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0038
 DN-0039,In stock,Isla straight slit maxi dress,Dresses,Beige / XS,"Beige / S, Beige / M, Beige / L, Beige / XL",51.95,112.95,218200,,yes,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0039
@@ -337,16 +338,16 @@ DN-0106,In stock,Pamela off shoulder top with high neck,Tops,"Black / XS, Black 
 DN-0107,In stock,Mae pleated high-waisted straight pants,Pants,"Cream / XS, Cream / S, Cream / M, Cream / L, Cream / XL",,76.95,94.95,323200,,yes,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0107
 DN-0108,In stock,Roux asymmetric neckline mini dress with long sleeves,Dresses,"Brown / XS, Brown / S, Brown / M, Brown / L, Brown / XL",,87.95,108.95,369400,,yes,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0108
 DN-0109,In stock,Sienna sculpted asymmetrical draped top,Tops,"Brown / XS, Brown / S, Brown / M","Brown / L, Brown / XL",76.95,94.95,323200,,yes,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0109
-DN-0110,In stock,Brie draped silk halter midi dress,Dresses,"Cream / XS, Cream / M, Cream / L, Cream / XL",Cream / S,82.95,112.95,348400,,yes,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0110
+DN-0110,In stock,Brie draped silk halter midi dress,Dresses,"Cream / XS, Cream / L, Cream / XL","Cream / S, Cream / M",82.95,112.95,348400,,yes,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0110
 DN-0111,In stock,Elowen asymmetric hem midi dress with draped waist,Dresses,"Black / XS, Black / S, Black / M, Black / L, Black / XL",,96.95,112.95,407200,,yes,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0111
 DN-0112,In stock,Elowen asymmetric hem midi dress with draped waist,Dresses,"Red / XS, Red / S, Red / M, Red / L, Red / XL",,96.95,112.95,407200,,yes,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0112
-DN-0118,In stock,Velin lace midi dress with draped silk neck,Dresses,"White / XS, White / M, White / L, White / XL",White / S,105.95,135.95,445000,,yes,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0118
+DN-0118,In stock,Velin lace midi dress with draped silk neck,Dresses,"White / M, White / L, White / XL","White / XS, White / S",105.95,135.95,445000,,yes,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0118
 DN-0119,In stock,Faye ruched mini dress with sculptural buttons,Dresses,"Black / XS, Black / S, Black / M, Black / L, Black / XL",,87.95,119.95,369400,,yes,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0119
 DN-0120,In stock,Ciel asymmetric cut-out neckline midi dress,Dresses,"Cream / XS, Cream / S, Cream / M, Cream / L, Cream / XL",,94.95,117.95,398800,,yes,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0120
 DN-0121,In stock,Eira lace body midi dress with sheer off-shoulder panel,Dresses,Cream / XS,"Cream / S, Cream / M, Cream / L, Cream / XL",102.95,131.95,432400,,yes,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0121
 DN-0124,In stock,Alizea corset tulle midi dress,Dresses,"Cream / XS, Cream / S, Cream / M, Cream / L, Cream / XL",,148.95,160.95,625600,,yes,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0124
 DN-0126,In stock,Sora Mini vest dress with draped bow detail,Dresses,"White / XS, White / S, White / M, White / L",White / XL,116.95,151.95,491200,,yes,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0126
-DN-0127,In stock,Lani Bodycon midi dress with white cape,Dresses,"Black / XS, Black / XL","Black / S, Black / M, Black / L",90.95,143.95,382000,,yes,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0127
+DN-0127,In stock,Lani Bodycon midi dress with white cape,Dresses,Black / XS,"Black / S, Black / M, Black / L, Black / XL",90.95,143.95,382000,,yes,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0127
 DN-0130,In stock,Velora Midi dress with off-shoulder and twisted hip detail,Dresses,"Cream / XS, Cream / S, Cream / M, Cream / L, Cream / XL",,87.95,119.95,369400,,yes,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0130
 DN-0131,In stock,Elyra Ruched boat neckline midi dress with draped skirt,Dresses,"Red / XS, Red / S, Red / M, Red / L, Red / XL",,84.95,131.95,356800,,yes,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0131
 DN-0132,In stock,Lyrenia Asymmetric draping mini dress,Dresses,"Brown / S, Brown / M, Brown / L","Brown / XS, Brown / XL",94.95,119.95,398800,,yes,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0132
@@ -365,14 +366,14 @@ DN-0146,In stock,Teresa off-shoulder dress with bow,Dresses,"Black / XS, Black /
 DN-0147,In stock,Lenora floral ruffled bandeau dress,Dresses,"Red / XS, Red / S, Red / M, Red / L, Red / XL",,109.95,127.95,461800,,yes,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0147
 DN-0148,In stock,Zeta Midi long sleeve off shoulder dress,Dresses,"Cream / XS, Cream / S, Cream / M, Cream / XL",Cream / L,96.95,122.95,407200,,yes,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0148
 DN-0149,In stock,Melanie maxi mermaid dress with bow,Dresses,"Brown / XS, Brown / S, Brown / M, Brown / L, Brown / XL",,90.95,112.95,382000,,yes,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0149
-DN-0150,In stock,Melanie maxi mermaid dress with bow,Dresses,"Red / XS, Red / S, Red / M, Red / L, Red / XL",,90.95,112.95,382000,,yes,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0150
+DN-0150,In stock,Melanie maxi mermaid dress with bow,Dresses,"Red / XS, Red / S, Red / L, Red / XL",Red / M,90.95,112.95,382000,,yes,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0150
 DN-0151,In stock,Delphi off shoulder mesh lace maxi dress,Dresses,"Beige / XS, Beige / S, Beige / M, Beige / L, Beige / XL",,139.95,151.95,587800,,yes,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0151
 DN-0152,In stock,Odessa midi dress with twisted bow sleeves,Dresses,"Brown / XS, Brown / S, Brown / M, Brown / L, Brown / XL",,93.95,118.95,394600,,yes,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0152
 DN-0153,In stock,Maia ruffled midi dress,Dresses,"White / XS, White / S, White / M, White / L, White / XL",,102.95,119.95,432400,,yes,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0153
 DN-0154,In stock,Calla midi jacquard dress with long sleeves,Dresses,"Black / XS, Black / S, Black / L, Black / XL",Black / M,109.95,127.95,461800,,yes,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0154
 DN-0155,In stock,Irene off shoulder jacquard dress,Dresses,"Butter Cream / XS, Butter Cream / S, Butter Cream / M, Butter Cream / L, Butter Cream / XL",,105.95,123.95,445000,,yes,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0155
 DN-0156,In stock,Eulalia lace midi dress with classic collar,Dresses,"White / XS, White / S, White / M, White / L",White / XL,104.95,151.95,440800,,yes,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0156
-DN-0157,In stock,Asteria gilet dress,Dresses,"Brown / XS, Brown / S, Brown / M, Brown / L",Brown / XL,93.95,116.95,394600,,yes,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0157
+DN-0157,In stock,Asteria gilet dress,Dresses,"Brown / XS, Brown / M, Brown / L","Brown / S, Brown / XL",93.95,116.95,394600,,yes,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0157
 DN-0158,In stock,Delia cropped jacket with straight cut,Blazer & Jacket,"Brown / XS, Brown / S, Brown / M, Brown / L, Brown / XL",,90.95,112.95,382000,,yes,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0158
 DN-0159,In stock,Elliana midi design pleated skirt,Skirts,Black / XS,"Black / S, Black / M, Black / L, Black / XL",64.95,104.95,272800,,yes,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0159
 DN-0160,In stock,Dottie mini vest dress with classic collar,Dresses,"Black / XS, Black / S, Black / L","Black / M, Black / XL",97.95,139.95,411400,,yes,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0160
@@ -421,14 +422,14 @@ DN-0204,In stock,Georgina amethyst draped lace dress,Dresses,"Purple / XS, Purpl
 DN-0205,In stock,Della Sculpted Twist Midi Dress,Dresses,"Beige / XS, Beige / S, Beige / M, Beige / L, Beige / XL",,123.95,,520600,yes,,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0205
 DN-0206,In stock,Carina gathered draped midi dress,Dresses,"Black / XS, Black / S, Black / M, Black / L, Black / XL",,131.95,,554200,yes,,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0206
 DN-0207,In stock,Vera Flared Panel Midi Dress,Dresses,"Cream / XS, Cream / L, Cream / XL","Cream / S, Cream / M",135.95,,571000,yes,,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0207
-DN-0208,In stock,Laverna Strapless Bow-Detail Gown,Dresses,"Beige / XS, Beige / M, Beige / L, Beige / XL",Beige / S,163.95,,688600,yes,,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0208
+DN-0208,In stock,Laverna Strapless Bow-Detail Gown,Dresses,"Beige / XS, Beige / L, Beige / XL","Beige / S, Beige / M",163.95,,688600,yes,,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0208
 DN-0209,In stock,Theodora asymmetric twisted midi dress,Dresses,"Red / XS, Red / S, Red / M, Red / L, Red / XL",,127.95,,537400,yes,,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0209
 DN-0210,In stock,Annemarie drape neck mini dress,Dresses,"Red / XS, Red / S, Red / XL","Red / M, Red / L",119.95,,503800,yes,,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0210
-DN-0211,In stock,Rosette 3D Mullet Gown,Dresses,"Cream / XS, Cream / S, Cream / M, Cream / L, Cream / XL",,147.95,,621400,yes,,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0211
+DN-0211,In stock,Rosette 3D Mullet Gown,Dresses,"Cream / XS, Cream / S, Cream / L, Cream / XL",Cream / M,147.95,,621400,yes,,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0211
 DN-0212,In stock,Judith Sculpted Midi Dress,Dresses,"Cream / XS, Cream / S, Cream / M, Cream / L, Cream / XL",,139.95,,587800,yes,,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0212
 DN-0213,In stock,Juliane draped lace mini dress,Dresses,"Pink / XS, Pink / S, Pink / M, Pink / L, Pink / XL",,143.95,,604600,yes,,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0213
 DN-0214,In stock,Esther Scarf-Neck Tailored Mini Dress,Dresses,"Cream / S, Cream / M, Cream / L, Cream / XL",Cream / XS,151.95,,638200,,,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0214
-DN-0215,In stock,Sophie lace jersey midi dress,Dresses,"Cream / XS, Cream / S, Cream / M, Cream / L, Cream / XL",,127.95,,537400,,,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0215
+DN-0215,In stock,Sophie lace jersey midi dress,Dresses,"Cream / XS, Cream / S, Cream / L, Cream / XL",Cream / M,127.95,,537400,,,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0215
 DN-0216,In stock,Ginevra floral lace midi dress,Dresses,"Beige / XS, Beige / S, Beige / M, Beige / L, Beige / XL",,151.95,,638200,,,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0216
 DN-0217,In stock,Maryrose Sheer Lace Cape,Blazer & Jacket,"Beige / XS, Beige / S, Beige / M, Beige / L, Beige / XL",,63.95,,268600,,,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0217
 DN-0218,In stock,Eva Ruffle Off-Shoulder Midi Dress,Dresses,"Red / XS, Red / S, Red / L","Red / M, Red / XL",127.95,,537400,,,yes,2026-12-24,2026-12-24,https://belleandbow-kh.github.io/shop-app/p/DN-0218
@@ -483,7 +484,7 @@ KT-0071,In stock,Lined Pants,Pants,"XS / Beige, S / Beige, M / Beige, L / Beige,
 KT-0072,In stock,Folded Blazer,Blazer & Jacket,"XS / Brown, S / Brown, M / Brown, L / Brown, XL / Brown",,157.95,,663400,,,yes,2026-12-22,2026-12-22,https://belleandbow-kh.github.io/shop-app/p/KT-0072
 KT-0073,In stock,Minimal Wide-leg Pants,Pants,XS / Brown,"S / Brown, M / Brown, L / Brown, XL / Brown",118.95,,499600,,,yes,2026-12-22,2026-12-22,https://belleandbow-kh.github.io/shop-app/p/KT-0073
 KT-0074,In stock,Pink New Thera Shirt,Tops,Free Size / Pink,,98.95,,415600,,,yes,2026-12-22,2026-12-22,https://belleandbow-kh.github.io/shop-app/p/KT-0074
-KT-0077,In stock,Black Scarf Sleeveless Dress,Dresses,"XS, XL","S, M, L",138.95,,583600,,,yes,2026-12-22,2026-12-22,https://belleandbow-kh.github.io/shop-app/p/KT-0077
+KT-0077,In stock,Black Scarf Sleeveless Dress,Dresses,XL,"XS, S, M, L",138.95,,583600,,,yes,2026-12-22,2026-12-22,https://belleandbow-kh.github.io/shop-app/p/KT-0077
 KT-0078,In stock,White Scarf Sleeveless Dress,Dresses,XL,"XS, S, M, L",134.95,,566800,,,yes,2026-12-22,2026-12-22,https://belleandbow-kh.github.io/shop-app/p/KT-0078
 KT-0079,In stock,Black Eccentric Buttons Top,Tops,"XS, XL","S, M, L",98.95,,415600,,,yes,2026-12-22,2026-12-22,https://belleandbow-kh.github.io/shop-app/p/KT-0079
 KT-0080,In stock,Black Eccentric Buttons Dress,Dresses,"XS, S, M, L, XL",,149.95,,629800,,,yes,2026-12-22,2026-12-22,https://belleandbow-kh.github.io/shop-app/p/KT-0080
@@ -492,7 +493,7 @@ KT-0082,In stock,Grey Cape Buttons Dress,Dresses,"XS, S, M, L, XL",,181.95,,7642
 KT-0083,In stock,Pastel Blue Sleeveless Shirt Dress,Dresses,"XS, S, M, L, XL",,157.95,,663400,,,yes,2026-12-22,2026-12-22,https://belleandbow-kh.github.io/shop-app/p/KT-0083
 KT-0084,In stock,Floral Vine Dress,Dresses,"S, XL","XS, M, L",385.95,,1621000,,,yes,2026-12-22,2026-12-22,https://belleandbow-kh.github.io/shop-app/p/KT-0084
 KT-0085,In stock,Stripe Cupped Collar Shirt,Tops,"XS, S, M, L, XL",,110.95,,466000,,,yes,2026-12-22,2026-12-22,https://belleandbow-kh.github.io/shop-app/p/KT-0085
-KT-0086,In stock,White Cupped Collar Shirt,Tops,"XS, S, M, XL",L,110.95,,466000,,,yes,2026-12-22,2026-12-22,https://belleandbow-kh.github.io/shop-app/p/KT-0086
+KT-0086,In stock,White Cupped Collar Shirt,Tops,"XS, M, XL","S, L",110.95,,466000,,,yes,2026-12-22,2026-12-22,https://belleandbow-kh.github.io/shop-app/p/KT-0086
 KT-0087,In stock,Fringe Lace Corset Dress,Dresses,"XS, S, M, L, XL",,330.95,,1390000,,,yes,2026-12-22,2026-12-22,https://belleandbow-kh.github.io/shop-app/p/KT-0087
 KT-0088,In stock,Fringe Lace Corset Top,Tops,"XS, S, M, L, XL",,228.95,,961600,,,yes,2026-12-22,2026-12-22,https://belleandbow-kh.github.io/shop-app/p/KT-0088
 KT-0090,In stock,White Folded Layer Pants,Pants,"XS, S, M, L, XL",,118.95,,499600,,,yes,2026-12-22,2026-12-22,https://belleandbow-kh.github.io/shop-app/p/KT-0090
@@ -512,7 +513,6 @@ KT-0104,In stock,Flora Symphony Top,Tops,"XS, M, L",S,149.95,,629800,,,yes,2026-
 KT-0108,In stock,Tipped Skirt,Skirts,S,"XS, M, L",90.95,,382000,,,yes,2026-12-22,2026-12-22,https://belleandbow-kh.github.io/shop-app/p/KT-0108
 KT-0109,In stock,Rosellia Bralette,Tops,"XS, M","S, L",98.95,,415600,,,yes,2026-12-22,2026-12-22,https://belleandbow-kh.github.io/shop-app/p/KT-0109
 KT-0110,In stock,Black Waistband Midi Skirt,Skirts,"XS, S, M, L",,106.95,,449200,,,yes,2026-12-22,2026-12-22,https://belleandbow-kh.github.io/shop-app/p/KT-0110
-KT-0112,In stock,White Cropped Blazer,Blazer & Jacket,L,"XS, S, M",110.95,,466000,,,yes,2026-12-22,2026-12-22,https://belleandbow-kh.github.io/shop-app/p/KT-0112
 KT-0114,In stock,White Gianna Skirt,Skirts,XS,"S, M, L",98.95,,415600,,,yes,2026-12-22,2026-12-22,https://belleandbow-kh.github.io/shop-app/p/KT-0114
 KT-0116,In stock,Camellia Lace Dress,Dresses,XS,"S, M, L",181.95,,764200,,,yes,2026-12-22,2026-12-22,https://belleandbow-kh.github.io/shop-app/p/KT-0116
 KT-0117,In stock,White Wide Leg Pants,Pants,L,"XS, S, M",102.95,,432400,,,yes,2026-12-22,2026-12-22,https://belleandbow-kh.github.io/shop-app/p/KT-0117
@@ -589,7 +589,7 @@ KT-0210,In stock,White Lace Trimmed Dress,Dresses,"XS / White, XL / White","S / 
 KT-0211,In stock,Grey Fitted Minimal Pants,Pants,"XS / Grey, S / Grey, M / Grey, XL / Grey",L / Grey,110.95,,466000,,,yes,2026-12-22,2026-12-22,https://belleandbow-kh.github.io/shop-app/p/KT-0211
 KT-0212,In stock,Grey Sleeveless Button Blazer,Blazer & Jacket,"XS / Grey, S / Grey, M / Grey, L / Grey, XL / Grey",,118.95,,499600,,,yes,2026-12-22,2026-12-22,https://belleandbow-kh.github.io/shop-app/p/KT-0212
 KT-0213,In stock,Beige Minimal Mini Skirt,Skirts,"XS / Beige, S / Beige","M / Beige, L / Beige, XL / Beige",94.95,,398800,,,yes,2026-12-22,2026-12-22,https://belleandbow-kh.github.io/shop-app/p/KT-0213
-KT-0214,In stock,Beige Puff-sleeve Button Blazer,Blazer & Jacket,"XS / Beige, S / Beige, L / Beige, XL / Beige",M / Beige,141.95,,596200,,,yes,2026-12-22,2026-12-22,https://belleandbow-kh.github.io/shop-app/p/KT-0214
+KT-0214,In stock,Beige Puff-sleeve Button Blazer,Blazer & Jacket,"XS / Beige, S / Beige, M / Beige, L / Beige, XL / Beige",,141.95,,596200,,,yes,2026-12-22,2026-12-22,https://belleandbow-kh.github.io/shop-app/p/KT-0214
 KT-0215,In stock,White Floral Appliqué Dress,Dresses,"XS / White, XL / White","S / White, M / White, L / White",216.95,,911200,,,yes,2026-12-22,2026-12-22,https://belleandbow-kh.github.io/shop-app/p/KT-0215
 KT-0216,In stock,White Layered Buttons Pants,Pants,"XS / White, S / White, M / White, L / White, XL / White",,145.95,,613000,,,yes,2026-12-22,2026-12-22,https://belleandbow-kh.github.io/shop-app/p/KT-0216
 KT-0217,In stock,White Floral Lace Top,Tops,"XS / White, S / White, M / White, L / White, XL / White",,165.95,,697000,,,yes,2026-12-22,2026-12-22,https://belleandbow-kh.github.io/shop-app/p/KT-0217
@@ -599,7 +599,7 @@ KT-0220,In stock,Sleeveless Denim Top,Tops,"XS / Denim, S / Denim, M / Denim, L 
 KT-0242,In stock,Black Wide Leg Pant,Pants,"XS / Black, M / Black, L / Black, XL / Black",S / Black,110.95,,466000,,,yes,2026-12-22,2026-12-22,https://belleandbow-kh.github.io/shop-app/p/KT-0242
 KT-0243,In stock,Black Button-up Vest,Tops,"XS / Black, S / Black","M / Black, L / Black, XL / Black",110.95,,466000,,,yes,2026-12-22,2026-12-22,https://belleandbow-kh.github.io/shop-app/p/KT-0243
 KT-0244,In stock,White Corset Pencil Tweed Skirt,Skirts,"XS / Cream White, S / Cream White, M / Cream White, L / Cream White",XL / Cream White,102.95,,432400,,,yes,2026-12-22,2026-12-22,https://belleandbow-kh.github.io/shop-app/p/KT-0244
-KT-0245,In stock,White Buttoned Crop Blazer,Blazer & Jacket,L / Cream White,"XS / Cream White, S / Cream White, M / Cream White, XL / Cream White",122.95,,516400,,,yes,2026-12-22,2026-12-22,https://belleandbow-kh.github.io/shop-app/p/KT-0245
+KT-0245,In stock,White Buttoned Crop Blazer,Blazer & Jacket,"XS / Cream White, L / Cream White","S / Cream White, M / Cream White, XL / Cream White",122.95,,516400,,,yes,2026-12-22,2026-12-22,https://belleandbow-kh.github.io/shop-app/p/KT-0245
 KT-0248,In stock,Black Bustier Shading Dress,Dresses,XS / Black,"S / Black, M / Black, L / Black, XL / Black",200.95,,844000,,,yes,2026-12-22,2026-12-22,https://belleandbow-kh.github.io/shop-app/p/KT-0248
 KT-0249,In stock,Green Rifted Pencil Dress,Dresses,"XS / Avocado, S / Avocado","M / Avocado, L / Avocado, XL / Avocado",302.95,,1272400,,,yes,2026-12-22,2026-12-22,https://belleandbow-kh.github.io/shop-app/p/KT-0249
 KT-0250,In stock,Pink Rifted Pencil Dress,Dresses,"XS / Dark Pink, S / Dark Pink","M / Dark Pink, L / Dark Pink, XL / Dark Pink",302.95,,1272400,,,yes,2026-12-22,2026-12-22,https://belleandbow-kh.github.io/shop-app/p/KT-0250
@@ -638,12 +638,12 @@ DL-0079,Hidden (your choice),Huong Ao Dai,Ao Dai,,"Blue-Pink / S, Blue-Pink / M,
 DL-0086,Hidden (your choice),Yen Ao Dai,Ao Dai,,"Pink / S, Pink / M, Pink / L, Blue / S, Blue / M, Blue / L",105.95,,445000,,,no,2026-12-28,2026-12-28,
 DN-0007,Hidden (your choice),Inh Lả Áo Dài,Ao Dai,Red / XS,"Red / S, Red / M, Red / L, Red / XL",56.95,135.95,239200,,,no,2026-12-24,2026-12-24,
 DN-0008,Hidden (your choice),Inh Lả Áo Dài,Ao Dai,Yellow / XS,"Yellow / S, Yellow / M, Yellow / L, Yellow / XL",56.95,135.95,239200,,,no,2026-12-24,2026-12-24,
-DN-0009,Hidden (your choice),Wen Huong Ao Dai,Ao Dai,,"White / XS, White / S, White / M, White / L, White / XL",53.95,,226600,,,no,2026-12-24,2026-12-24,
-DN-0012,Hidden (your choice),Bách Nghệ Áo Dài,Ao Dai,,"Red / XS, Red / S, Red / M, Red / L, Red / XL",56.95,,239200,,,no,2026-12-24,2026-12-24,
-KT-0001,Hidden (your choice),"Ao Dai ""Thanh Lam"" & Cape Set",Ao Dai,"XS, S, M, L, XL",,241.95,,1016200,,,no,2026-12-22,2026-12-22,
+DN-0009,Hidden (your choice),Wen Huong Ao Dai,Ao Dai,White / S,"White / XS, White / M, White / L, White / XL",53.95,119.95,226600,,,no,2026-12-24,2026-12-24,
+DN-0012,Hidden (your choice),Bách Nghệ Áo Dài,Ao Dai,Red / XS,"Red / S, Red / M, Red / L, Red / XL",56.95,135.95,239200,,,no,2026-12-24,2026-12-24,
+KT-0001,Hidden (your choice),"Ao Dai ""Thanh Lam"" & Cape Set",Ao Dai,"XS, S, M, L",XL,241.95,,1016200,,,no,2026-12-22,2026-12-22,
 KT-0002,Hidden (your choice),"""Thanh Kỳ"" Top & Cape Set",Ao Dai,"XS, S, M, L, XL",,183.95,,772600,,,no,2026-12-22,2026-12-22,
 KT-0003,Hidden (your choice),"""Thanh Vân"" Top & Cape Set",Ao Dai,"XS, S, M, L, XL",,210.95,,886000,,,no,2026-12-22,2026-12-22,
-KT-0004,Hidden (your choice),"Ao Dai ""Jade Moon""",Ao Dai,"XS / White, S / White, L / White","M / White, XL / White",485.95,,2041000,,,no,2026-12-22,2026-12-22,
+KT-0004,Hidden (your choice),"Ao Dai ""Jade Moon""",Ao Dai,"XS / White, S / White, M / White","L / White, XL / White",485.95,,2041000,,,no,2026-12-22,2026-12-22,
 KT-0005,Hidden (your choice),"""Thanh Kỳ"" Pants",Ao Dai,"XS / Olive Green, S / Olive Green, M / Olive Green, L / Olive Green, XL / Olive Green",,110.95,,466000,,,no,2026-12-22,2026-12-22,
 KT-0006,Hidden (your choice),"""Thanh Vân"" Pants",Ao Dai,"XS / Porcelain Blue, S / Porcelain Blue, M / Porcelain Blue, L / Porcelain Blue, XL / Porcelain Blue",,110.95,,466000,,,no,2026-12-22,2026-12-22,
 KT-0007,Hidden (your choice),"""Da Cam"" Brocade Pants",Ao Dai,"XS / Black, S / Black, M / Black, L / Black, XL / Black",,90.95,,382000,,,no,2026-12-22,2026-12-22,
@@ -694,4 +694,4 @@ KT-0237,Hidden (your choice),"""Tu Ky"" Cape",Ao Dai,"S / Draw Light Purple Desi
 KT-0238,Hidden (your choice),"Ao Dai ""Tu Ky""",Ao Dai,"XS / Draw Light Purple Design, S / Draw Light Purple Design","M / Draw Light Purple Design, L / Draw Light Purple Design, XL / Draw Light Purple Design",145.95,,613000,,,no,2026-12-22,2026-12-22,
 KT-0239,Hidden (your choice),"Ao Dai ""Gia""",Ao Dai,"XS / Draw Dark Purple Design, S / Draw Dark Purple Design","M / Draw Dark Purple Design, L / Draw Dark Purple Design, XL / Draw Dark Purple Design",157.95,,663400,,,no,2026-12-22,2026-12-22,
 KT-0240,Hidden (your choice),"Ao Dai ""Nghiên Hy""",Ao Dai,"XS / Dark Red, S / Dark Red, L / Dark Red","M / Dark Red, XL / Dark Red",173.95,,730600,,,no,2026-12-22,2026-12-22,
-KT-0241,Hidden (your choice),"Ao Dai ""Dien Vu""",Ao Dai,XS / White,"S / White, M / White, L / White, XL / White",189.95,,797800,,,no,2026-12-22,2026-12-22,
+KT-0241,Hidden (your choice),"Ao Dai ""Dien Vu""",Ao Dai,"XS / White, S / White","M / White, L / White, XL / White",189.95,,797800,,,no,2026-12-22,2026-12-22,
