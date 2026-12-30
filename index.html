@@ -563,11 +563,18 @@ function matches(p, f) {
   if (f.sale && !p.on_sale) return false;
   return true;
 }
+// Featured order: a shuffle that changes once a day (so pieces don't jump around while someone browses)
+const DAY = new Date().toISOString().slice(0, 10);
+function mix(p) {
+  if (!mix.c) mix.c = new Map();
+  if (!mix.c.has(p.id)) { let h = 2166136261; for (const ch of DAY + '|' + p.id) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); mix.c.set(p.id, h >>> 0); }
+  return mix.c.get(p.id);
+}
 function sorted(list) {
   const idx = new Map(data.products.map((p, i) => [p.id, i]));
   const key = tab === 'Popular' && sort === 'featured' ? 'popular' : sort;
   const by = {
-    featured: (a, b) => (!!b.on_sale + !!b.new + !!b.popular) - (!!a.on_sale + !!a.new + !!a.popular) || idx.get(a.id) - idx.get(b.id),
+    featured: (a, b) => mix(a) - mix(b),   // shuffled, so every supplier gets the top spots
     newest: (a, b) => String(b.published_at || '').localeCompare(String(a.published_at || '')) || idx.get(a.id) - idx.get(b.id),
     price_asc: (a, b) => fromPrice(a) - fromPrice(b),
     price_desc: (a, b) => fromPrice(b) - fromPrice(a),
